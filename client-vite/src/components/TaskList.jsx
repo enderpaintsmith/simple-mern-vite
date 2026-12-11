@@ -1,18 +1,21 @@
 import React from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL || '';
+
+// Delete Tasks
 const TaskList = ({ tasks, updateTasks }) => {
   const clickDeleteTask = (event, task) => {
     event.preventDefault();
 
-    fetch(`/api/tasks/delete/${task._id}`, {
+    fetch(`${API_URL}/api/tasks/delete/${task._id}`, {
       method: 'delete',
     })
       .then(res => res.json())
       .then(() => updateTasks());
   };
-
+// Update Tasks
   const toggleDone = task => {
-    fetch(`/api/tasks/update/${task._id}`, {
+    fetch(`${API_URL}/api/tasks/update/${task._id}`, {
       method: 'post',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ done: !task.done }),

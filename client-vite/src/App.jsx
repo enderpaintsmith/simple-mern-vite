@@ -3,12 +3,15 @@ import './App.css';
 
 import TasksList from './components/TaskList';
 
+// Backend API URL from the environment variable
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 const App = () => {
   const [tasks, setTasks] = useState([]);
   const [newTaskTitle, setNewTaskTitle] = useState('');
-
+  // Get Tasks
   const getTasks = useCallback(() => {
-    fetch('/api/tasks')
+    fetch(`${API_URL}/api/tasks`)
       .then(res => res.json())
       .then(setTasks);
   });
@@ -20,7 +23,8 @@ const App = () => {
   const clickAddTask = event => {
     event.preventDefault();
 
-    fetch('/api/tasks/add', {
+    // Add Tasks
+    fetch(`${API_URL}/api/tasks/add`, {
       method: 'post',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title: newTaskTitle }),

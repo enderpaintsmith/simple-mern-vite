@@ -1,9 +1,14 @@
 require("dotenv").config()
 const express = require('express');
+const cors = require('cors');
 const path = require('path');
 const bodyParser = require('body-parser');
 
 const app = express();
+// Allow requests from the separately deployed frontend
+app.use(cors({
+  origin: process.env.CLIENT_URL || 'http://localhost:5173'
+}));
 
 const routeTasks = require('./src/routes/tasks');
 
