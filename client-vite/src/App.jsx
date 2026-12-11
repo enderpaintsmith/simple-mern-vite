@@ -7,8 +7,10 @@ import TasksList from './components/TaskList';
 const API_URL = import.meta.env.VITE_API_URL || '';
 
 const App = () => {
+  // State for tasks and new task input
   const [tasks, setTasks] = useState([]);
   const [newTaskTitle, setNewTaskTitle] = useState('');
+
   // Get Tasks
   const getTasks = useCallback(() => {
     fetch(`${API_URL}/api/tasks`)
@@ -16,6 +18,7 @@ const App = () => {
       .then(setTasks);
   });
 
+  // Load tasks on initial render
   useEffect(() => {
     getTasks();
   }, []);
@@ -34,6 +37,7 @@ const App = () => {
     });
   };
 
+  // Render the task list and form
   return (
     <div className="App">
       <h1>My Tasks</h1>

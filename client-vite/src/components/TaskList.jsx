@@ -1,9 +1,10 @@
 import React from 'react';
 
+// Backend API URL from the environment variable
 const API_URL = import.meta.env.VITE_API_URL || '';
 
-// Delete Tasks
 const TaskList = ({ tasks, updateTasks }) => {
+  // Delete Tasks
   const clickDeleteTask = (event, task) => {
     event.preventDefault();
 
@@ -13,7 +14,8 @@ const TaskList = ({ tasks, updateTasks }) => {
       .then(res => res.json())
       .then(() => updateTasks());
   };
-// Update Tasks
+
+  // Update Tasks
   const toggleDone = task => {
     fetch(`${API_URL}/api/tasks/update/${task._id}`, {
       method: 'post',
@@ -22,6 +24,7 @@ const TaskList = ({ tasks, updateTasks }) => {
     }).then(() => updateTasks());
   };
 
+  // Render tasks with completion and delete options
   return (
     <ul className="tasks">
       {tasks.map(task => (
